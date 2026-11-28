@@ -1,0 +1,49 @@
+== apksigner verify
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+V2 Signer: certificate DN: C=US, O=Android, CN=Android Debug
+V2 Signer: certificate SHA-256 digest: 12aea4ef530ff65ee9b4a3e29b03d81746114dac6f4e298c3fbd13a716e707e6
+V2 Signer: certificate SHA-1 digest: edcfb8bbb6707eb5f5e6804ff5ca92163933d292
+V2 Signer: certificate MD5 digest: fb011d0d9dab74002705c10c0905b3c2
+V2 Signer: key algorithm: RSA
+V2 Signer: key size (bits): 2048
+V2 Signer: public key SHA-256 digest: ed8085d185d7f5268430846b870acbaf79119cea2d02b9a6bea709bd086ed8e7
+V2 Signer: public key SHA-1 digest: 4e816d7728402bc0e725f25f82a031ea74935508
+V2 Signer: public key MD5 digest: fc59d300dce5fba8cfbb857fc9b6198b
+
+== aapt2 dump badging
+package: name='com.dragon.aistudio' versionCode='5' versionName='6.1.0' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+minSdkVersion:'24'
+targetSdkVersion:'35'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+uses-permission: name='android.permission.RECORD_AUDIO'
+uses-permission: name='android.permission.MODIFY_AUDIO_SETTINGS'
+uses-permission: name='android.permission.WRITE_EXTERNAL_STORAGE' maxSdkVersion='28'
+application-label:'DRAGON AI'
+application-icon-160:'res/BW.xml'
+application-icon-240:'res/BW.xml'
+application-icon-320:'res/BW.xml'
+application-icon-480:'res/BW.xml'
+application-icon-640:'res/BW.xml'
+application-icon-65534:'res/BW.xml'
+application: label='DRAGON AI' icon='res/BW.xml'
+launchable-activity: name='com.dragon.aistudio.MainActivity'  label='' icon=''
+uses-permission: name='android.permission.READ_EXTERNAL_STORAGE' maxSdkVersion='28'
+uses-implied-permission: name='android.permission.READ_EXTERNAL_STORAGE' maxSdkVersion='28' reason='requested WRITE_EXTERNAL_STORAGE'
+feature-group: label=''
+  uses-feature-not-required: name='android.hardware.microphone'
+  uses-feature: name='android.hardware.faketouch'
+  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'
+main
+supports-screens: 'small' 'normal' 'large' 'xlarge'
+
+== sha256
+1d8ca8698c338c6622cacbff9b9ea0a98c0353ec25dd1fbf9cc40c7645006b8e  out/DRAGON-AI-6.1.0.apk
