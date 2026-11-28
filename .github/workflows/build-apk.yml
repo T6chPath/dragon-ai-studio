@@ -1,11 +1,17 @@
 # Builds the DRAGON AI phone app APK on GitHub's free servers.
-# Every push (or "Run workflow" on the Actions tab) produces DRAGON-AI-<version>.apk
-# under the run's "Artifacts". No secrets are needed.
+# Every push to main (or "Run workflow" on the Actions tab) produces DRAGON-AI-<version>.apk:
+#   • on the Releases page (download it on your phone), and
+#   • under the run's "Artifacts", and on the "apk" branch.
+# No secrets are needed.
 name: Build DRAGON AI APK
 
 on:
   push:
+    branches: [main]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   apk:
@@ -28,14 +34,37 @@ jobs:
         run: |
           APK=$(ls app/build/outputs/apk/release/*.apk | head -1)
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
-          "$BT/apksigner" verify --verbose --print-certs "$APK"
-          "$BT/aapt2" dump badging "$APK" | head -20
           VERSION=$(grep -oP "versionName '\K[^']+" app/build.gradle)
           mkdir -p out && cp "$APK" "out/DRAGON-AI-$VERSION.apk"
-          ls -la out
+          {
+            echo "== apksigner verify"; "$BT/apksigner" verify --verbose --print-certs "$APK"
+            echo; echo "== aapt2 dump badging"; "$BT/aapt2" dump badging "$APK" | head -25
+            echo; echo "== sha256"; sha256sum "out/DRAGON-AI-$VERSION.apk"
+          } | tee out/VERIFY.txt
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
 
       - uses: actions/upload-artifact@v4
         with:
           name: DRAGON-AI-apk
-          path: out/*.apk
+          path: out/*
           if-no-files-found: error
+
+      - name: Publish on the Releases page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v$VERSION"
+          NOTES="DRAGON AI Studio phone app $VERSION. Install the APK on your phone (allow 'Install unknown apps'), start DRAGON-AI-Studio.exe on your computer with option 2, then enter the address and pairing code it shows."
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "DRAGON AI $VERSION" --notes "$NOTES"
+          gh release upload "$TAG" out/*.apk out/VERIFY.txt --clobber
+
+      - name: Keep a copy on the "apk" branch
+        run: |
+          cp out/* "$RUNNER_TEMP/"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan apk-out
+          git rm -rq --cached . && git clean -fdxq
+          cp "$RUNNER_TEMP"/DRAGON-AI-*.apk "$RUNNER_TEMP"/VERIFY.txt .
+          git add -A && git commit -qm "DRAGON AI $VERSION APK (built from ${GITHUB_SHA::7})"
+          git push -f origin HEAD:apk
