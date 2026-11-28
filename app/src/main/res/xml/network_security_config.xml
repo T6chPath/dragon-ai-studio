@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DRAGON runs on your own computer and is reached over your home Wi-Fi with plain
+     http (there is no certificate for a local address). Access is protected by the
+     pairing code. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

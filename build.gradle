@@ -1,0 +1,4 @@
+// DRAGON AI Studio — Android phone app (remote for the studio on your computer).
+plugins {
+    id 'com.android.application' version '8.7.3' apply false
+}
